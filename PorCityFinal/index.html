@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PortCity | Kuşadası'nın Kalbi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Resmin tasarımı ve animasyonu */
+        #etkilesimli-resim {
+            width: 60%;  /* Sayfanın %60'ını kaplasın */
+            max-width: 800px;
+            border-radius: 10px;
+            cursor: pointer; /* Tıklanabilir işareti */
+            transition: all 0.5s ease; /* Yumuşak geçiş efekti */
+            display: block;
+            margin: 20px auto; /* Ortalamak için */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Tıklanınca alacağı hal (Büyüme) */
+        #etkilesimli-resim.aktif {
+            width: 90%; /* Genişliği %90'a çıkar */
+            max-width: 1200px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <header id="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-anchor"></i> PortCity
+        </div>
+        <nav>
+            <a href="index.html" class="nav-link active">Ana Sayfa</a>
+            <a href="about.html" class="nav-link">Hakkımızda</a>
+            <a href="services.html" class="nav-link">Hizmetler</a>
+            <a href="contact.html" class="nav-link">İletişim</a>
+            <button id="themeBtn"><i class="fa-solid fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Ege'nin Mavisiyle Buluşun</h1>
+                <p>Kuşadası'nın en prestijli marinasında lüks ve konforu keşfedin.</p>
+                <a href="services.html" class="cta-btn">Keşfetmeye Başla</a>
+            </div>
+        </section>
+
+        <section class="showcase">
+            <h2 style="text-align: center; margin-top: 40px;">Marina Manzaramız</h2>
+            
+            <img 
+                id="etkilesimli-resim" 
+                src="marina.jpg" 
+                alt="Kuşadası Marina"
+                title="Büyütmek için tıklayın"
+            >
+            <p style="text-align:center; font-size:14px; color:#666; margin-bottom: 40px;">(Resmi büyütmek için üzerine tıklayın)</p>
+        </section>
+
+        <section class="interaction-zone">
+            <div class="like-card">
+                <h3>Deneyimi Beğendiniz mi?</h3>
+                <div class="btn-container">
+                    <button id="likeBtn" class="pulse-btn"><i class="fa-solid fa-heart"></i> Beğen</button>
+                </div>
+                <p class="counter-text">Toplam <span id="likeCount">0</span> kişi beğendi.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 PortCity Kuşadası. Designed by <strong>Furkan Arslan Pektaş</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        document.getElementById('etkilesimli-resim').addEventListener('click', function() {
+            this.classList.toggle('aktif');
+        });
+    </script>
+</body>
+</html>

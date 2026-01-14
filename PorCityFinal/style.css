@@ -1,0 +1,575 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary: #0077be;
+    --secondary: #00a8cc;
+    --accent: #ffcc00;
+    --dark-bg: #1a1a2e;
+    --light-bg: #fdfdfd;
+    --text-dark: #333;
+    --text-light: #f4f4f4;
+    --card-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
+}
+
+/* Genel Ayarlar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    transition: var(--transition);
+}
+
+/* Koyu Tema (Dark Mode) */
+body.dark-mode {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+}
+
+body.dark-mode header {
+    background: rgba(26, 26, 46, 0.95);
+}
+
+body.dark-mode .service-card, 
+body.dark-mode .activity-item,
+body.dark-mode .modern-form {
+    background-color: #16213e;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Preloader */
+#preloader {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--primary);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;
+}
+.loader {
+    width: 50px; height: 50px;
+    border: 5px solid #fff;
+    border-top: 5px solid var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Navbar */
+header {
+    background: rgba(255,255,255,0.95);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    margin-left: 20px;
+    font-weight: 500;
+    position: relative;
+    transition: var(--transition);
+}
+body.dark-mode nav a { color: var(--text-light); }
+
+/* Görev 2 & 3: Menü Animasyonları */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0; height: 2px;
+    bottom: -5px; left: 0;
+    background-color: var(--accent);
+    transition: width 0.3s;
+}
+
+nav a:hover { color: var(--primary); }
+nav a:hover::after { width: 100%; }
+
+nav a.active {
+    color: var(--primary);
+    font-weight: 700;
+}
+nav a.active::after { width: 100%; }
+
+#themeBtn {
+    background: none;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-left: 20px;
+    transition: var(--transition);
+}
+#themeBtn:hover { background: var(--primary); color: #fff; }
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    /* İNTERNET LİNKİNİ SİLDİK, YERİNE İNDİRDİĞİN RESMİ YAZDIK */
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background-color: #0077be; /* Resim hiç yüklenmezse arkası mavi olsun */
+}
+
+.hero-content h1 { font-size: 3.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+.cta-btn {
+    padding: 12px 30px;
+    background: var(--accent);
+    color: #333;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: transform 0.3s;
+    display: inline-block;
+}
+.cta-btn:hover { transform: scale(1.1); box-shadow: 0 0 15px var(--accent); }
+
+/* Görev 9: Image Zoom */
+.showcase { text-align: center; padding: 4rem 1rem; }
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+}
+.image-wrapper img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s ease;
+}
+.image-wrapper .overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.3);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+.image-wrapper:hover .overlay { opacity: 1; }
+
+/* Zoom Class (JS ile eklenecek) */
+.zoomed {
+    transform: scale(1.1); /* Hafif zoom */
+    z-index: 10;
+}
+/* Tam ekran overlay efekti için CSS'te daha kompleks yapı gerekir ama basit tutalım */
+.image-wrapper.active-zoom {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(1.5);
+    z-index: 10000;
+    width: 80vw;
+    max-width: 800px;
+    height: auto;
+    box-shadow: 0 0 0 1000px rgba(0,0,0,0.8); /* Arka planı karartma hilesi */
+}
+
+/* Hizmet Kartları */
+.container { max-width: 1100px; margin: 3rem auto; padding: 0 20px; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+.service-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+.service-card:hover { transform: translateY(-10px); }
+.service-card .icon { font-size: 3rem; color: var(--primary); margin-bottom: 1rem; }
+
+/* Görev 5: Hover Info */
+.hover-info {
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+    color: var(--secondary);
+    font-weight: 600;
+    transition: all 0.4s ease;
+}
+
+/* Form Tasarımı */
+.modern-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    max-width: 600px;
+    margin: auto;
+}
+.input-group { margin-bottom: 1.5rem; }
+.input-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+.input-group input:focus { border-color: var(--primary); }
+.error-msg { color: red; font-size: 0.85rem; display: none; margin-top: 5px; }
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.submit-btn:hover { background: var(--secondary); }
+
+/* Aktivite Listesi */
+.activity-item {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 5px solid var(--accent);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.activity-item i { margin-right: 15px; color: var(--accent); }/* ... Önceki CSS kodlarının aynısı ... */
+
+footer {
+    background-color: var(--primary); /* Arka plan rengi eklendi, daha şık durur */
+    color: white;
+    text-align: center; /* Yazıyı ortalar */
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+}
+
+footer p {
+    margin: 0;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+/* Beğeni Alanı (Interaction Zone) Düzenlemesi */
+.interaction-zone {
+    display: flex;
+    justify-content: center; /* Yatayda ortalar */
+    align-items: center;
+    padding: 3rem 1rem;
+    background-color: #f9f9f9; /* Hafif bir ayrım için arka plan */
+}
+
+/* Kartın kendisini ortalıyoruz */
+.like-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    text-align: center; /* İçindeki yazıları ortalar */
+    max-width: 500px;
+    width: 100%;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.like-card h3 {
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+    font-size: 1.5rem;
+}
+
+.btn-container {
+    display: flex;
+    justify-content: center; /* Butonu tam ortalar */
+    margin-bottom: 1rem;
+}
+
+/* Beğeni Sayısı Yazısı */
+.counter-text {
+    font-size: 1.1rem;
+    color: #666;
+    margin-top: 1rem;
+}
+
+/* Buton Efekti (Daha belirgin olsun) */
+.pulse-btn {
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    background: var(--accent); /* Sarı renk dikkat çeker */
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pulse-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4);
+}
+
+/* Dark Mode uyumu için ekleme */
+body.dark-mode .like-card {
+    background-color: #16213e;
+    border-color: rgba(255,255,255,0.1);
+}
+/* =========================================
+   HAKKIMIZDA (ABOUT) ÖZEL TASARIMI
+========================================= */
+
+/* Ana Kapsayıcı: Yazı ve Resmi Yanyana Getirir ve ORTALAR */
+.about-section {
+    display: flex;
+    align-items: center; /* DİKEY ORTALAMA (İstediğin özellik) */
+    justify-content: space-between;
+    gap: 60px;
+    padding: 4rem 0;
+}
+
+/* Sol Taraf: Yazılar */
+.text-col {
+    flex: 1; /* Alanı paylaşır */
+    padding-right: 20px;
+}
+
+/* Sağ Taraf: Resim Alanı */
+.img-col {
+    flex: 1;
+    display: flex;
+    justify-content: center; /* Resmi kendi alanında ortalar */
+}
+
+/* --- Yazı Tasarımı (Typography) --- */
+
+.sub-title {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.text-col h2 {
+    font-size: 3rem; /* Büyük, iddialı başlık */
+    line-height: 1.1;
+    color: var(--primary);
+    margin-bottom: 25px;
+    font-family: 'Poppins', serif; /* Varsa serif font daha şık durur */
+}
+
+/* Vurgulu Paragraf */
+.lead-text {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #444;
+    border-left: 4px solid var(--accent); /* Sol tarafa sarı çizgi */
+    padding-left: 20px;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* Normal Metin */
+.body-text {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* --- Premium Liste Tasarımı --- */
+.premium-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.premium-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    transition: transform 0.3s ease;
+}
+
+.premium-list li:hover {
+    transform: translateX(10px); /* Üzerine gelince sağa kayma efekti */
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 119, 190, 0.1);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-right: 15px;
+}
+
+.text-box strong {
+    display: block;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.text-box small {
+    color: #888;
+}
+
+/* --- Görsel Ayarları (Küçültme ve Süsleme) --- */
+.image-frame {
+    position: relative;
+    max-width: 450px; /* Genişliği sınırlayarak resmi KÜÇÜLTTÜK */
+    width: 100%;
+}
+
+.image-frame img {
+    width: 100%;
+    height: 500px; /* Yükseklik sınırı */
+    object-fit: cover; /* Resmi bozmadan kırpar */
+    border-radius: 20px 0 20px 0; /* Estetik köşe */
+    box-shadow: 20px 20px 0px rgba(0, 119, 190, 0.1); /* Arkaya gölge efekti */
+}
+
+/* Resmin üzerindeki "Since 2026" etiketi */
+.badge {
+    position: absolute;
+    bottom: 30px;
+    left: -20px;
+    background: var(--accent);
+    color: #333;
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Mobil Uyumluluk */
+@media (max-width: 768px) {
+    .about-section {
+        flex-direction: column; /* Mobilde alt alta olsun */
+        text-align: center;
+    }
+    .text-col { padding: 0; }
+    .lead-text { border-left: none; border-bottom: 4px solid var(--accent); padding-bottom: 10px; padding-left: 0; }
+    .image-frame { margin-top: 30px; }
+    .premium-list li { text-align: left; }
+}
+
+/* Dark Mode ince ayarları */
+body.dark-mode .text-col h2 { color: #fff; }
+body.dark-mode .lead-text { color: #ccc; }
+body.dark-mode .body-text { color: #aaa; }
+body.dark-mode .premium-list li { background: #16213e; }
+body.dark-mode .text-box strong { color: #fff; }/* style.css içinde bu kısmı bul ve güncelle */
+.hover-info {
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+    color: var(--secondary);
+    font-weight: 600;
+    font-size: 0.95rem; /* Yazı boyutu ideal */
+    line-height: 1.4;   /* Satırların birbirine girmesini engeller */
+    transition: all 0.4s ease;
+}/* style.css Dosyası */
+
+/* ... Diğer kodlar aynı kalsın ... */
+
+/* İletişim Bölümü Tasarımı */
+.iletisim-kutu {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern yazı tipi */
+    background-color: #f9f9f9; /* Hafif gri arka plan */
+    border-radius: 10px; /* Köşeleri yuvarlatma */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Hafif gölge efekti */
+    max-width: 800px;
+    margin: 40px auto; /* Ortalamak için */
+    padding: 30px;
+    text-align: center;
+    color: #333;
+}
+
+.iletisim-kutu h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.iletisim-bilgileri p {
+    font-size: 18px;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.iletisim-bilgileri strong {
+    color: #e67e22; /* Vurgu rengi (Turuncu tonu) */
+}
+
+/* Harita Ayarları */
+.harita-cerceve {
+    margin-top: 30px;
+    border-radius: 10px;
+    overflow: hidden; /* Köşelerin yuvarlak kalması için */
+    border: 2px solid #ddd;
+}
+
+iframe {
+    width: 100%;
+    height: 350px;
+    border: 0;
+    display: block;
+}

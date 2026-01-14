@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hizmetler | PortCity</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="navbar">
+        <div class="logo"><i class="fa-solid fa-anchor"></i> PortCity</div>
+        <nav>
+            <a href="index.html" class="nav-link">Ana Sayfa</a>
+            <a href="about.html" class="nav-link">Hakkımızda</a>
+            <a href="services.html" class="nav-link active">Hizmetler</a>
+            <a href="contact.html" class="nav-link">İletişim</a>
+            <button id="themeBtn"><i class="fa-solid fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Ayrıcalıklı Hizmetler</h2>
+
+        <div class="services-grid">
+            <div class="service-card" data-detail="Ege'nin saklı koylarını keşfedin.">
+                <i class="fa-solid fa-sailboat icon"></i>
+                <h3>Tekne Kiralama</h3>
+                <div class="hover-info">Detaylar yükleniyor...</div>
+            </div>
+            <div class="service-card" data-detail="Profesyonel eğitmenlerle derinlere dalın.">
+                <i class="fa-solid fa-water icon"></i>
+                <h3>Dalış Okulu</h3>
+                <div class="hover-info">Detaylar yükleniyor...</div>
+            </div>
+            <div class="service-card" data-detail="Dünya mutfağından seçkin lezzetler.">
+                <i class="fa-solid fa-utensils icon"></i>
+                <h3>Marina Restoran</h3>
+                <div class="hover-info">Detaylar yükleniyor...</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Güncel Etkinlik Takvimi</h2>
+        <div id="dynamic-activities" class="activity-list">
+            </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 PortCity Kuşadası.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim | PortCity</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="navbar">
+        <div class="logo"><i class="fa-solid fa-anchor"></i> PortCity</div>
+        <nav>
+            <a href="index.html" class="nav-link">Ana Sayfa</a>
+            <a href="about.html" class="nav-link">Hakkımızda</a>
+            <a href="services.html" class="nav-link">Hizmetler</a>
+            <a href="contact.html" class="nav-link active">İletişim</a>
+            <button id="themeBtn"><i class="fa-solid fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <style>
+    .iletisim-komple {
+        display: flex;
+        flex-wrap: wrap; /* Mobilde alt alta geçsin diye */
+        max-width: 1200px;
+        margin: 50px auto;
+        background-color: #fff;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        border-radius: 15px;
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* SOL TARAF: FORM KISMI (E-mail Kısmı) */
+    .form-bolumu {
+        flex: 1;
+        padding: 50px;
+        background-color: #ffffff;
+        min-width: 350px;
+    }
+
+    .form-bolumu h3 {
+        color: #0f2a40;
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    .form-grup {
+        margin-bottom: 20px;
+    }
+
+    .form-grup label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .form-grup input, .form-grup textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        background-color: #f9f9f9;
+    }
+
+    .gonder-btn {
+        background-color: #007bff; /* PortCity Mavisi */
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        width: 100%;
+        transition: 0.3s;
+    }
+
+    .gonder-btn:hover {
+        background-color: #0056b3;
+    }
+
+    /* SAĞ TARAF: BİLGİ VE HARİTA (Senin sevdiğin Koyu Kısım) */
+    .bilgi-ve-harita {
+        flex: 1;
+        background-color: #0f2a40; /* Lacivert Tema */
+        color: white;
+        display: flex;
+        flex-direction: column;
+        min-width: 350px;
+    }
+
+    .bilgi-kismi {
+        padding: 40px;
+    }
+
+    .bilgi-kismi h3 {
+        margin-top: 0;
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: #fff;
+    }
+
+    .ikonlu-satir {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        font-size: 16px;
+    }
+
+    .ikon {
+        margin-right: 15px;
+        font-size: 20px;
+    }
+
+    /* Harita Alanı */
+    .harita-alani {
+        flex-grow: 1; /* Kalan boşluğu kaplasın */
+        min-height: 300px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .harita-alani iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+    }
+</style>
+
+<div class="iletisim-komple">
+    
+    <div class="form-bolumu">
+        <h3>Bize Ulaşın</h3>
+        <p style="color:#666; margin-bottom:30px;">Aşağıdaki formu doldurarak bize hemen mesaj gönderebilirsiniz.</p>
+        
+        <div class="form-grup">
+            <label>Ad Soyad</label>
+            <input type="text" placeholder="Adınızı giriniz">
+        </div>
+        
+        <div class="form-grup">
+            <label>E-posta</label>
+            <input type="email" placeholder="ornek@email.com">
+        </div>
+        
+        <div class="form-grup">
+            <label>Mesajınız</label>
+            <textarea rows="4" placeholder="Mesajınızı buraya yazınız..."></textarea>
+        </div>
+        
+        <button class="gonder-btn">Gönder 🚀</button>
+    </div>
+
+    <div class="bilgi-ve-harita">
+        <div class="bilgi-kismi">
+            <h3>İletişim Bilgileri</h3>
+            
+            <div class="ikonlu-satir">
+                <span class="ikon">📍</span>
+                <span>Kuşadası Marina, Aydın</span>
+            </div>
+            
+            <div class="ikonlu-satir">
+                <span class="ikon">📞</span>
+                <span>+90 256 612 00 00</span>
+            </div>
+            
+            <div class="ikonlu-satir">
+                <span class="ikon">✉️</span>
+                <span>info@portcity.com</span>
+            </div>
+        </div>
+
+        <div class="harita-alani">
+            <iframe 
+                src="https://maps.google.com/maps?q=Setur+Kusadasi+Marina&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+
+</div>
+
+    <footer>
+        <p>&copy; 2026 PortCity Kuşadası.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html><style>
+    .iletisim-container {
+        display: flex;
+        flex-wrap: wrap; /* Mobilde alt alta geçsin diye */
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+        margin: 30px auto;
+        max-width: 1100px;
+        font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+
+    /* Sol Taraf: Yazılar */
+    .iletisim-yazi {
+        flex: 1;
+        padding: 50px;
+        /* BURAYI DEĞİŞTİREBİLİRSİN: Sitenin rengine göre arka plan rengi */
+        background-color: #0f2a40; /* Koyu Denizci Mavisi (Marina temalı) */
+        color: white;
+        min-width: 300px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .iletisim-yazi h3 {
+        margin-top: 0;
+        font-size: 32px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+    }
+
+    .aciklama {
+        font-size: 16px;
+        opacity: 0.9;
+        margin-bottom: 30px;
+        font-weight: 300;
+    }
+
+    .iletisim-satir {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        font-size: 17px;
+    }
+
+    /* İkonlar */
+    .ikon {
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-size: 18px;
+    }
+
+    /* Sağ Taraf: Harita */
+    .iletisim-harita {
+        flex: 1.5; /* Harita biraz daha geniş olsun */
+        min-width: 300px;
+        min-height: 400px;
+    }
+
+    .iletisim-harita iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+    }
+</style>
+
+
+ 
